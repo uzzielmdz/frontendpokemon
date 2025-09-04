@@ -1,0 +1,65 @@
+<div class="container mt-4">
+  <h1 class="text-center mb-4">{{ title | uppercase }}</h1>
+  <!-- Formulario de búsqueda -->
+  <div class="input-group mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Ingresa el nombre o ID del Pokémon"
+      [(ngModel)]="searchTerm"
+    />
+    <button class="btn btn-primary" (click)="buscarPokemon()">Buscar</button>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <!-- Resultado del Pokémon -->
+  <div *ngIf="pokemon" class="card shadow mt-3">
+    <div class="card-body text-center">
+      <h2 class="card-title text-capitalize">{{ pokemon.name }}</h2>
+      <img
+        [src]="pokemon.sprite"
+        alt="{{ pokemon.name }}"
+        class="img-fluid mb-3"
+        style="max-width: 200px"
+      />
+
+      <p><strong>ID:</strong> {{ pokemon.id }}</p>
+
+      <p>
+        <strong>Tipos:</strong>
+        <span *ngFor="let t of pokemon.types" class="badge bg-info me-2">
+          {{ t }}
+        </span>
+      </p>
+
+      <p>
+        <strong>Habilidades:</strong>
+        <span *ngFor="let h of pokemon.habilidades" class="badge bg-success me-2">
+          {{ h }}
+        </span>
+      </p>
+
+      <p>
+        <strong>Ataques:</strong>
+        <span *ngFor="let a of pokemon.ataques" class="badge bg-warning text-dark me-2">
+          {{ a }}
+        </span>
+      </p>
+
+      <h5>Estadísticas</h5>
+      <ul class="list-group">
+        <li
+          *ngFor="let stat of getEstadisticas()"
+          class="list-group-item d-flex justify-content-between align-items-center"
+        >
+          {{ stat.key }}
+          <span class="badge bg-primary">{{ stat.value }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
